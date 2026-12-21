@@ -38,7 +38,7 @@ def row(ns, mob=92, desk=94, full=0):
     return ('<div class="row">' + "".join(ph(n, mob * ratio(n) / s, desk * ratio(n) / s) for n in ns)
             + (f'<span class="rest" style="--r:{rest:.4f}"></span>' if rest else "") + "</div>")
 
-placed = {L["omslag"], *L["visas_inte"], *(f.get("bild") for f in L["filmer"])}
+placed = {L["omslag"], *L["visas_inte"]}
 for c in L["kategorier"]: placed |= {c["stor"], *c["sma"], *sum(c["rader"], [])}
 out = []
 for c in L["kategorier"]:
@@ -60,14 +60,13 @@ def film(f):
     yt = "" if f.get("baddaInte") else f' data-yt="{f["id"]}"'
     a = f'href="https://www.youtube.com/watch?v={f["id"]}"{yt} target="_blank" rel="noopener"'
     t = f'<strong>{esc(f["titel"])}</strong><small>{esc(f["info"])}</small>'
-    if not f.get("bild"): return f"<a {a}>{t}</a>"
-    return (f'<a class="film" {a}><span class="fr">{img(f["bild"], 46, 31, alt="")}'
+    w, h = Image.open(f'img/yt/{f["id"]}.jpg').size      # filmens omslag från YouTube
+    return (f'<a class="film" {a}><span class="fr"><img src="img/yt/{f["id"]}.jpg" width="{w}" height="{h}" alt="" loading="lazy">'
             f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></span>{t}</a>')
 
 s = open("template.html").read()
 for k, v in {"__CATS__": "\n".join(out), "__HERO__": img(L["omslag"], 92, 60, 'fetchpriority="high" style="box-shadow:var(--sh)"'),
-             "__FILMS__": "".join(film(f) for f in L["filmer"] if f.get("bild")),
-             "__MORE__": "".join(film(f) for f in L["filmer"] if not f.get("bild"))}.items():
+             "__FILMS__": "".join(map(film, L["filmer"]))}.items():
     assert s.count(k) == 1, k
     s = s.replace(k, v)
 open("index.html", "w").write(s)

@@ -22,7 +22,7 @@ Lägg till nya filer i `img/p/` i git, annars saknas bilderna på den riktiga si
 - Vit fotobokskänsla: Cormorant Garamond, tajta rader med obeskurna bilder, svag skugga, inga avancerade effekter.
 - Fast meny (Lifestyle, Action sports, People, Films, Contact me), omslag med rubrik och knappar, 8 kundlogotyper.
 - Lifestyle, Action sports, People: uppslag med stor bild + rubrik + två små, sedan rader. Klick öppnar bilden stort (zoom får aldrig byta bild).
-- Films: 6 kort med bild + 2 textrader. `baddaInte: true` öppnar YouTube direkt när inbäddning är avstängd. Titeln på `GYmlskunkAk` är okänd ("Rezdar" som platshållare). Showreel: `_z1ZGzL__C8`.
+- Films: 8 kort med filmens riktiga YouTube-omslag i `img/yt/<id>.jpg` (ny film: spara omslaget där). `baddaInte: true` öppnar YouTube direkt när inbäddning är avstängd. Showreel: `_z1ZGzL__C8`.
 - Sist: "Hey, I'm Markus", siffror och "Let's work together" med mejl direkt under siffrorna.
 - Mobil: samma uppslag och rader som på datorn, bara mindre.
 

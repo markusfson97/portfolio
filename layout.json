@@ -94,38 +94,32 @@
   {
    "id": "FzdXCrFkGxM",
    "titel": "I wanted to travel... so I built my dream campervan!",
-   "info": "1.5M+ views",
-   "bild": "x_dsc00501"
+   "info": "1.5M+ views"
   },
   {
    "id": "l8-1-pQ3nLs",
    "titel": "Bjuder afrikansk stam på svenskt godis",
-   "info": "1.1M+ views",
-   "bild": "x_dsc02829"
+   "info": "1.1M+ views"
   },
   {
    "id": "XhPd4O4pH1s",
    "titel": "I wanted to see polar bears so I went to the North Pole",
-   "info": "600k+ views",
-   "bild": "x_dsc01392"
+   "info": "600k+ views"
   },
   {
    "id": "MoJX4Kjrjs0",
    "titel": "När föräldrar säger gå ut och lek..",
-   "info": "600k+ views",
-   "bild": "dsc09855"
+   "info": "600k+ views"
   },
   {
    "id": "GYmlskunkAk",
-   "titel": "Rezdar",
-   "info": "400k+ views",
-   "bild": "a_dsc00382"
+   "titel": "Jag åker pulka i Sveriges längsta pulkabacke",
+   "info": "400k+ views"
   },
   {
    "id": "oeJV9fTi0u4",
    "titel": "Jag överlever med indianer i världens största djungel",
-   "info": "400k+ views",
-   "bild": "dsc09999"
+   "info": "400k+ views"
   },
   {
    "id": "xI1XDnERw7o",
@@ -164,7 +158,13 @@
   "x_img4309",
   "x_lrgdsc00889",
   "x_skarmavbild20221117kl135739",
-  "x_g1a5182"
+  "x_g1a5182",
+  "x_dsc00501",
+  "x_dsc02829",
+  "x_dsc01392",
+  "dsc09855",
+  "a_dsc00382",
+  "dsc09999"
  ],
  "bildtexter": {
   "x_dsc00968": "Man walking along a dune ridge at sunset",
