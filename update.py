@@ -4,11 +4,11 @@ Kör:  python3 update.py
 Kräver: pip install pillow
 
 Mappar (ligger en nivå upp från den här kodmappen):
-  Portraits      -> fliken Portraits
-  Action sports  -> fliken Action sports
-  Alla           -> visas bara under fliken All
-Bilder som raderas ur mapparna försvinner från sidan, nya läggs till sist i sin flik
-(ordningen styrs av order.json).
+  Portraits      -> People
+  Action sports  -> Action sports
+  Alla           -> Lifestyle
+Bilder som raderas ur mapparna försvinner från sidan, nya läggs sist i sin kategori
+(uppslag och ordning styrs av layout.json).
 """
 import glob, json, os, re, subprocess, sys
 from PIL import Image, ImageOps

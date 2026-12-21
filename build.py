@@ -1,55 +1,74 @@
-"""Bygger markus-portfolio.html (en fil, alla bilder inbakade).
+"""Bygger index.html från template.html + layout.json. Bilderna laddas som egna filer från img/p.
 
-Mall: template.html  ->  resultat: index.html (en fil, alla bilder inbakade)
-Källor: img/p/t (thumbs) och img/p/f (stora). Prefix i namnet styr kategori:
-  a_  -> action, e_ -> event, v_ -> dok (videos), inget prefix -> portratt
-order.json: {"portratt":[...], "action":[...], ...} styr ordningen; bilder som saknas i
-order hamnar sist, namn i order som inte finns hoppas över.
+layout.json:
+  omslag, kategorier (stor bild, två små, rader), filmer, bildtexter
+  visas_inte  -> bilder som ligger i mapparna men inte ska synas
+Nya bilder som varken står i en rad eller i visas_inte läggs automatiskt i rader sist i sin kategori:
+  a_ -> action, x_ -> lifestyle, inget prefix -> people
+Bilder som raderats ur mapparna hoppas över, raden fylls ut av de som är kvar.
 """
-import base64, io, json, os, glob
+import html, json, os
 from PIL import Image
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-os.chdir(HERE)
-PREFIX = {"a_": "action", "e_": "event", "v_": "dok", "x_": "alla"}
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+L = json.load(open("layout.json"))
+active = set(json.load(open("active.json")))
+esc = lambda t: html.escape(t, quote=True)
 
 def cat_of(n):
-    for p, c in PREFIX.items():
-        if n.startswith(p): return c
-    return "portratt"
+    return "action" if n.startswith("a_") else "lifestyle" if n.startswith("x_") else "people"
 
-def enc(path, maxs, q):
-    im = Image.open(path); im.thumbnail((maxs, maxs), Image.LANCZOS)
-    b = io.BytesIO(); im.convert("RGB").save(b, "JPEG", quality=q, optimize=True, progressive=True)
-    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+SIZE = {}
+def size(n):
+    if n not in SIZE:
+        with Image.open(f"img/p/f/{n}.jpg") as a, Image.open(f"img/p/t/{n}.jpg") as b: SIZE[n] = (*a.size, b.width)
+    return SIZE[n]
+def ratio(n): w, h, _ = size(n); return w / h
 
-active = json.load(open("active.json"))          # namn som finns i Macens mappar just nu
-order = json.load(open("order.json"))
-bycat = {}
-for n in active:
-    bycat.setdefault(cat_of(n), []).append(n)
-for c, names in bycat.items():
-    pref = list(dict.fromkeys(n for n in order.get(c, []) if n in names))
-    bycat[c] = pref + sorted(n for n in names if n not in pref)
+def img(n, mob, desk, extra='loading="lazy"', alt=None):
+    w, h, tw = size(n)
+    alt = L["bildtexter"].get(n, "Photo by Markus Fredriksson") if alt is None else alt
+    return (f'<img src="img/p/f/{n}.jpg" srcset="img/p/t/{n}.jpg {tw}w, img/p/f/{n}.jpg {w}w" '
+            f'sizes="(max-width:760px) {mob:.0f}vw, {desk:.0f}vw" width="{w}" height="{h}" alt="{esc(alt)}" {extra}>')
+def ph(n, mob, desk):
+    return f'<button class="ph{" l" if ratio(n) > 1 else ""}" style="--r:{ratio(n):.4f}">{img(n, mob, desk)}</button>'
+def row(ns, mob=92, desk=94, full=0):
+    if not ns: return ""
+    s = sum(map(ratio, ns)); rest = max(0, full - s); s += rest
+    return ('<div class="row">' + "".join(ph(n, mob * ratio(n) / s, desk * ratio(n) / s) for n in ns)
+            + (f'<span class="rest" style="--r:{rest:.4f}"></span>' if rest else "") + "</div>")
 
-# blanda kategorierna i "All": varannan porträtt / action osv
-cats = [c for c in ["portratt", "action", "alla", "event", "dok"] if c in bycat]
-seq, i = [], 0
-while any(i < len(bycat[c]) for c in cats):
-    for c in cats:
-        if i < len(bycat[c]): seq.append((c, bycat[c][i]))
-    i += 1
+placed = {L["omslag"], *L["visas_inte"], *(f.get("bild") for f in L["filmer"])}
+for c in L["kategorier"]: placed |= {c["stor"], *c["sma"], *sum(c["rader"], [])}
+out = []
+for c in L["kategorier"]:
+    rows = [[n for n in r if n in active] for r in c["rader"]]
+    # nya bilder: fyll rader till ungefär samma höjd som de andra
+    cur, auto = [], []
+    for n in sorted(n for n in active - placed if cat_of(n) == c["id"]):
+        cur.append(n)
+        if sum(map(ratio, cur)) >= 2.6: auto.append(cur); cur = []
+    small = [n for n in c["sma"] if n in active]
+    big = c["stor"] if c["stor"] in active else next(n for r in rows for n in r)
+    rows = [[n for n in r if n != big] for r in rows]
+    out.append(f'<section class="cat" id="{c["id"]}"><div class="open{" flip" if c["spegelvand"] else ""}">{ph(big, 46, 40)}'
+               f'<div class="side"><div><h2>{esc(c["titel"])}</h2><p>{esc(c["text"])}</p></div>{row(small, 46, 52)}</div></div>'
+               + "".join(map(row, rows + auto)) + (row(cur, full=2.6) if cur else "") + "</section>")
+    if auto or cur: print("Nya bilder i", c["titel"] + ":", sum(auto, []) + cur)
 
-photos, T, F = [], {}, {}
-for c, n in seq:
-    w, h = Image.open(f"img/p/t/{n}.jpg").size
-    photos.append([c, n, w, h])
-    F[n] = enc(f"img/p/f/{n}.jpg", 1300, 76)
+def film(f):
+    yt = "" if f.get("baddaInte") else f' data-yt="{f["id"]}"'
+    a = f'href="https://www.youtube.com/watch?v={f["id"]}"{yt} target="_blank" rel="noopener"'
+    t = f'<strong>{esc(f["titel"])}</strong><small>{esc(f["info"])}</small>'
+    if not f.get("bild"): return f"<a {a}>{t}</a>"
+    return (f'<a class="film" {a}><span class="fr">{img(f["bild"], 46, 31, alt="")}'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></span>{t}</a>')
 
 s = open("template.html").read()
-s = s.replace("/*PHOTOS*/[]", json.dumps(photos, separators=(",", ":")))
-s = s.replace("const IMG_T = /*IMG_T*/{};\nconst IMG_F = /*IMG_F*/{};",
-              "const IMG_F = " + json.dumps(F, separators=(",", ":")) + ";\nconst IMG_T = IMG_F;")
-s = s.replace("__ME__", enc("img/me.jpg", 1000, 80))
+for k, v in {"__CATS__": "\n".join(out), "__HERO__": img(L["omslag"], 92, 60, 'fetchpriority="high" style="box-shadow:var(--sh)"'),
+             "__FILMS__": "".join(film(f) for f in L["filmer"] if f.get("bild")),
+             "__MORE__": "".join(film(f) for f in L["filmer"] if not f.get("bild"))}.items():
+    assert s.count(k) == 1, k
+    s = s.replace(k, v)
 open("index.html", "w").write(s)
-print({c: len(v) for c, v in bycat.items()}, round(len(s) / 1e6, 1), "MB")
+print("index.html", round(len(s) / 1e3), "kB,", s.count('class="ph'), "bilder i galleriet")

@@ -1,0 +1,211 @@
+{
+ "omslag": "a_bikemtbcrankworx2020emiljohansson",
+ "kategorier": [
+  {
+   "id": "lifestyle",
+   "titel": "Lifestyle",
+   "text": "Travel, places, products and nights out. Images with a mood you want to step into.",
+   "spegelvand": false,
+   "stor": "x_dsc00968",
+   "sma": [
+    "lrgdsc05385",
+    "x_dsc05461"
+   ],
+   "rader": [
+    [
+     "x_dji0541",
+     "a_dsc09605",
+     "x_dsc03245",
+     "x_dsc01556"
+    ],
+    [
+     "x_dsc02496",
+     "x_dscf0374"
+    ],
+    [
+     "x_dsc09700",
+     "x_dsc09501",
+     "x_dscf1989"
+    ]
+   ]
+  },
+  {
+   "id": "action",
+   "titel": "Action sports",
+   "text": "Bikes, boards, padel and football. I get close, and I am ready when it happens.",
+   "spegelvand": true,
+   "stor": "a_dsc07533",
+   "sma": [
+    "a_dsc09318",
+    "a_dsc09574"
+   ],
+   "rader": [
+    [
+     "a_dsc07807",
+     "a_dsc00269"
+    ],
+    [
+     "a_dsc07165",
+     "a_dsc06262",
+     "a_dsc08309"
+    ],
+    [
+     "a_dsc05602",
+     "a_dsc00823"
+    ]
+   ]
+  },
+  {
+   "id": "people",
+   "titel": "People",
+   "text": "Portraits, weddings and people at work. Natural, relaxed and like themselves.",
+   "spegelvand": false,
+   "stor": "dsc09795",
+   "sma": [
+    "lrgdsc01359",
+    "dsc01899"
+   ],
+   "rader": [
+    [
+     "dsc03198",
+     "dsc09093"
+    ],
+    [
+     "dsc04579",
+     "dsc00739",
+     "g1a5917",
+     "x_g1a5874"
+    ],
+    [
+     "dsc03317",
+     "dsc00332",
+     "dsc02942",
+     "dsc09559"
+    ],
+    [
+     "dsc08241",
+     "x_dsc01562",
+     "dsc04676"
+    ]
+   ]
+  }
+ ],
+ "filmer": [
+  {
+   "id": "FzdXCrFkGxM",
+   "titel": "I wanted to travel... so I built my dream campervan!",
+   "info": "1.5M+ views",
+   "bild": "x_dsc00501"
+  },
+  {
+   "id": "l8-1-pQ3nLs",
+   "titel": "Bjuder afrikansk stam på svenskt godis",
+   "info": "1.1M+ views",
+   "bild": "x_dsc02829"
+  },
+  {
+   "id": "XhPd4O4pH1s",
+   "titel": "I wanted to see polar bears so I went to the North Pole",
+   "info": "600k+ views",
+   "bild": "x_dsc01392"
+  },
+  {
+   "id": "MoJX4Kjrjs0",
+   "titel": "När föräldrar säger gå ut och lek..",
+   "info": "600k+ views",
+   "bild": "dsc09855"
+  },
+  {
+   "id": "GYmlskunkAk",
+   "titel": "Rezdar",
+   "info": "400k+ views",
+   "bild": "a_dsc00382"
+  },
+  {
+   "id": "oeJV9fTi0u4",
+   "titel": "Jag överlever med indianer i världens största djungel",
+   "info": "400k+ views",
+   "bild": "dsc09999"
+  },
+  {
+   "id": "xI1XDnERw7o",
+   "titel": "The Ocean Race Stockholm",
+   "info": "Filmed, produced, edited"
+  },
+  {
+   "id": "Hb4D4ONVK4k",
+   "titel": "Bröllop Sara & Patrick",
+   "info": "Filmed, edited",
+   "baddaInte": true
+  }
+ ],
+ "visas_inte": [
+  "dsc02035",
+  "dsc02133",
+  "dsc02788",
+  "dsc04637",
+  "dscf2097",
+  "a_dsc00455",
+  "a_dsc00998",
+  "a_dsc02874",
+  "a_dsc07739",
+  "a_dsc09625",
+  "x_dsc01005",
+  "x_dsc01640",
+  "x_dsc01664",
+  "x_dsc02291",
+  "x_dsc04104",
+  "x_dsc08249",
+  "x_dsc09576",
+  "x_dsc09869",
+  "x_dsc09895",
+  "x_dscf2011",
+  "x_dscf9977",
+  "x_img4309",
+  "x_lrgdsc00889",
+  "x_skarmavbild20221117kl135739",
+  "x_g1a5182"
+ ],
+ "bildtexter": {
+  "x_dsc00968": "Man walking along a dune ridge at sunset",
+  "lrgdsc05385": "Man on a white staircase",
+  "x_dsc05461": "Gin and tonic can under water",
+  "x_dji0541": "Waves on a beach from above",
+  "a_dsc09605": "Black car at speed on a forest road",
+  "x_dsc03245": "Palm tree against blue sky",
+  "x_dsc01556": "Arctic fox among rocks",
+  "x_dsc02496": "Elephants in tall grass",
+  "x_dscf0374": "Concert in orange light",
+  "x_dsc09700": "Mountain lake",
+  "x_dsc09501": "Man in a converted camper van with bikes",
+  "x_dscf1989": "Concert crowd in blue light",
+  "a_dsc07533": "Mountain biker upside down in the air",
+  "a_dsc09318": "Skateboarder in a bowl",
+  "a_dsc09574": "Rider in a berm",
+  "a_dsc07807": "Two riders in the air at Crankworx Innsbruck",
+  "a_dsc00269": "Football players celebrating in front of fans",
+  "a_dsc07165": "Two riders jumping in autumn forest",
+  "a_dsc06262": "Rider jumping in autumn light",
+  "a_dsc08309": "Rider seen from behind before the run",
+  "a_dsc05602": "Padel player on a blue court",
+  "a_dsc00823": "Football match in evening sun",
+  "dsc09795": "Woman in a white dress holding poppies",
+  "lrgdsc01359": "Man adjusting his sunglasses",
+  "dsc01899": "Groom in black and white",
+  "dsc03198": "Couple kissing in front of a carved door",
+  "dsc09093": "Bride and groom on stone steps",
+  "dsc04579": "Couple under a veil",
+  "dsc00739": "Couple holding hands",
+  "g1a5917": "Newlyweds outside a church",
+  "x_g1a5874": "Newlyweds in falling confetti",
+  "dsc03317": "Woman carrying a child on her back",
+  "dsc00332": "Man resting in the desert",
+  "dsc02942": "Child under a tree",
+  "dsc09559": "Two men with blue feather headdresses in the jungle",
+  "dsc08241": "Construction worker on a balcony",
+  "x_dsc01562": "Two construction workers reading a drawing",
+  "dsc04676": "Profile of a man in cap and sunglasses",
+  "me": "Markus at a lookout over Kyoto",
+  "a_bikemtbcrankworx2020emiljohansson": "Rider mid-air above snowy mountains"
+ }
+}
