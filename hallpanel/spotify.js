@@ -4,6 +4,7 @@ var REDIRECT=location.origin+location.pathname.replace(/index\.html$/,'');
 var SCOPES='user-read-playback-state user-modify-playback-state user-library-read user-read-recently-played';
 var get=function(k){return localStorage.getItem('sp_'+k)},set=function(k,v){localStorage.setItem('sp_'+k,v)},del=function(k){localStorage.removeItem('sp_'+k)};
 var playing=false,refreshing=null;
+ if(!get('cid'))set('cid','d37af9bc9ff04d63bc695099c6cbe64e');
 function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function random(){return b64(crypto.getRandomValues(new Uint8Array(48)))}
 function msg(a,b){$('track').textContent=a;$('artist').textContent=b||''}
